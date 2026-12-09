@@ -1,0 +1,74 @@
+:root{--red:#800000;--red-deep:#4d0000;--silver:linear-gradient(135deg,#fafafa 0%,#c9cdd2 35%,#8f959b 60%,#e9ebed 100%);--ink:#5a0000;--card:#f4f5f6;--line:#b9bdc2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--red);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--red)}
+#vid,#inv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.4s ease}
+#inv{opacity:0;pointer-events:none}
+#stage.done #inv{opacity:1}
+#stage.done #vid{opacity:0}
+.chip{position:fixed;z-index:5;border:1px solid #fff8;background:#0006;color:#fff;font:600 12px/1 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:99px;cursor:pointer;backdrop-filter:blur(4px)}
+#sound{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}
+#skip{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px}
+#play{inset:0;margin:auto;width:max-content;height:max-content;font-size:14px;padding:16px 26px;display:none}
+#stage.done #sound,#stage.done #skip,#stage.done #play{display:none!important}
+#rsvpBar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(to top,#4d0000dd,#4d000000);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .9s ease .6s,transform .9s ease .6s}
+#stage.done ~ #rsvpBar{opacity:1;transform:none;pointer-events:auto}
+.btn{appearance:none;border:1px solid #fff;background:var(--silver);color:var(--red);font:700 15px/1 Georgia,serif;letter-spacing:.22em;text-transform:uppercase;padding:16px 38px;border-radius:99px;cursor:pointer;box-shadow:0 6px 18px #0006,inset 0 1px 0 #fff}
+.btn:active{transform:scale(.97)}
+#owner{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;display:none}
+#stage.done ~ #owner.on{display:block}
+.sheet{position:fixed;inset:0;z-index:20;background:#2b0000cc;display:flex;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;align-items:center;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+.panel{width:100%;max-width:480px;max-height:100%;margin:auto;overflow:auto;background:var(--card);border-top:6px solid var(--red);border-radius:22px;padding:32px 28px;position:relative;box-shadow:0 10px 40px #0008;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .panel{opacity:1;transform:none;transition-delay:.08s}
+@media (prefers-reduced-motion:reduce){.sheet,.panel{transition:none!important}}
+.panel:before{content:"";display:block;height:5px;margin:-32px -28px 28px;background:var(--silver)}
+h2{margin:0 0 10px;padding:0 40px;text-align:center;font:italic 400 28px/1.2 'Brush Script MT','Snell Roundhand','Segoe Script',cursive;color:var(--red)}
+.sub{text-align:center;font-size:12px;line-height:1.7;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;color:#6b6f74}
+label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:20px 0 8px;color:var(--red);font-weight:700}
+form > label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:16px/1.4 Georgia,serif;color:#2b0000;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;outline:none}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+::placeholder{color:#9a9ea3}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #80000022}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg span{display:block;text-align:center;line-height:1.35;padding:16px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+.seg input:checked + span{background:var(--red);border-color:var(--red);color:#fff}
+.seg input:focus-visible + span{box-shadow:0 0 0 3px #80000044}
+.submit{width:100%;margin-top:14px;background:linear-gradient(135deg,#a00000,#800000 55%,#5c0000);color:#fff;border:1px solid #c9cdd2;box-shadow:0 6px 16px #80000055,inset 0 1px 0 #ffffff55}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--red);font-size:18px;cursor:pointer}
+.msg{text-align:center;padding:18px 4px}
+.msg p{line-height:1.6;margin:10px 0}
+.err{color:#a00000;font-size:14px;text-align:center;margin-top:18px;min-height:1.2em}
+.hide{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--red);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{overflow-x:auto}
+.tot{text-align:center;margin:6px 0 14px;font-size:14px}
+.seg .seg-opt{margin:0;text-transform:none;letter-spacing:0}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+#stage.waiting{cursor:pointer}
+.note{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line);text-align:center;font-size:13px;line-height:1.6;color:#6b6f74}
+.note p{margin:0}
+.note p + p{margin-top:2px}
+.note strong{color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row .field{min-width:0}
+.row label{margin-top:0}
+@media (max-width:380px){
+  .sheet{padding-left:10px;padding-right:10px}
+  .panel{padding:26px 18px}
+  .panel:before{margin:-26px -18px 22px}
+}
+@media (max-width:340px){
+  .row{grid-template-columns:1fr;gap:0}
+  .row .field + .field label{margin-top:20px}
+}
+
+.tap{display:none;position:absolute;left:0;right:0;bottom:16%;text-align:center;pointer-events:none;z-index:4}
+#stage.waiting .tap{display:block}
+.tap span{display:inline-block;padding:14px 26px;border:1px solid #fff8;border-radius:99px;background:#0007;color:#fff;font:600 13px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;animation:tapPulse 1.6s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.05);opacity:.75}}
