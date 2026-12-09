@@ -58,14 +58,41 @@ th{color:var(--red);font-size:11px;letter-spacing:.12em;text-transform:uppercase
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .row .field{min-width:0}
 .row label{margin-top:0}
-@media (max-width:380px){
-  .sheet{padding-left:10px;padding-right:10px}
-  .panel{padding:26px 18px}
-  .panel:before{margin:-26px -18px 22px}
+/* Equal-height Yes/No buttons, text centred */
+.seg .seg-opt{display:flex}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center}
+.sub .loc{white-space:nowrap}
+/* ---------- Phones ---------- */
+@media (max-width:480px){
+  .sheet{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
+  .panel{padding:22px 18px 20px;border-radius:18px}
+  .panel:before{margin:-22px -18px 18px}
+  .x{top:10px;right:10px;width:30px;height:30px;font-size:16px}
+  h2{font-size:24px;padding:0 26px;margin-bottom:6px}
+  .sub{font-size:10.5px;letter-spacing:.12em;line-height:1.6;margin-bottom:10px}
+  .sub .loc{display:block}
+  .sub .dot{display:none}
+  .note{font-size:12.5px;line-height:1.55;margin-bottom:16px;padding-bottom:14px}
+  label{font-size:10.5px;letter-spacing:.1em;margin:14px 0 6px}
+  .row{gap:10px}
+  .row label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  input,select,textarea{padding:11px 12px}
+  textarea{min-height:64px}
+  .seg{gap:8px}
+  .seg span{font-size:clamp(11px,3.5vw,13.5px);white-space:nowrap;letter-spacing:-.005em;padding:11px 4px}
+  .err{margin-top:10px;font-size:13px;min-height:0}
+  .err:empty{margin-top:0}
+  .submit{margin-top:12px;padding:15px 20px;font-size:14px}
+  .btn{letter-spacing:.18em}
 }
 @media (max-width:340px){
-  .row{grid-template-columns:1fr;gap:0}
-  .row .field + .field label{margin-top:20px}
+  .panel{padding:18px 14px 16px}
+  .panel:before{margin:-18px -14px 14px}
+  h2{font-size:21px}
+  .row{gap:8px}
+  label{letter-spacing:.06em;margin-top:12px}
+  .note{font-size:12px;margin-bottom:12px;padding-bottom:12px}
+  textarea{min-height:56px}
 }
 
 .tap{display:none;position:absolute;left:0;right:0;bottom:16%;text-align:center;pointer-events:none;z-index:4}
