@@ -4,61 +4,14 @@
 <meta charset="utf-8">
 <title>Our Little Sprinkle of Love – Baby Shower</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--red:#800000;--red-deep:#4d0000;--silver:linear-gradient(135deg,#fafafa 0%,#c9cdd2 35%,#8f959b 60%,#e9ebed 100%);--ink:#5a0000;--card:#f4f5f6;--line:#b9bdc2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--red);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--red)}
-#vid,#inv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.4s ease}
-#inv{opacity:0;pointer-events:none}
-#stage.done #inv{opacity:1}
-#stage.done #vid{opacity:0}
-.chip{position:fixed;z-index:5;border:1px solid #fff8;background:#0006;color:#fff;font:600 12px/1 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:99px;cursor:pointer;backdrop-filter:blur(4px)}
-#sound{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}
-#skip{top:calc(env(safe-area-inset-top,0px) + 12px);left:12px}
-#play{inset:0;margin:auto;width:max-content;height:max-content;font-size:14px;padding:16px 26px;display:none}
-#stage.done #sound,#stage.done #skip,#stage.done #play{display:none!important}
-#rsvpBar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(to top,#4d0000dd,#4d000000);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .9s ease .6s,transform .9s ease .6s}
-#stage.done ~ #rsvpBar{opacity:1;transform:none;pointer-events:auto}
-.btn{appearance:none;border:1px solid #fff;background:var(--silver);color:var(--red);font:700 15px/1 Georgia,serif;letter-spacing:.22em;text-transform:uppercase;padding:16px 38px;border-radius:99px;cursor:pointer;box-shadow:0 6px 18px #0006,inset 0 1px 0 #fff}
-.btn:active{transform:scale(.97)}
-#owner{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;display:none}
-#stage.done ~ #owner.on{display:block}
-.sheet{position:fixed;inset:0;z-index:20;background:#2b0000cc;display:none;align-items:flex-end;justify-content:center;overflow:auto}
-.sheet.open{display:flex}
-.panel{width:100%;max-width:480px;max-height:94%;overflow:auto;background:var(--card);border-top:6px solid var(--red);border-radius:22px 22px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 22px);position:relative;box-shadow:0 -10px 40px #0008}
-.panel:before{content:"";display:block;height:5px;margin:-22px -20px 18px;background:var(--silver)}
-h2{margin:0 0 4px;text-align:center;font:italic 400 28px/1.2 'Brush Script MT','Snell Roundhand','Segoe Script',cursive;color:var(--red)}
-.sub{text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 18px;color:#6b6f74}
-label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:14px 0 6px;color:var(--red);font-weight:700}
-input,select,textarea{width:100%;font:16px Georgia,serif;color:#2b0000;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #80000022}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg input{position:absolute;opacity:0;width:0;height:0}
-.seg span{display:block;text-align:center;padding:13px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
-.seg input:checked + span{background:var(--red);border-color:var(--red);color:#fff}
-.seg input:focus-visible + span{box-shadow:0 0 0 3px #80000044}
-.submit{width:100%;margin-top:22px;background:linear-gradient(135deg,#a00000,#800000 55%,#5c0000);color:#fff;border:1px solid #c9cdd2;box-shadow:0 6px 16px #80000055,inset 0 1px 0 #ffffff55}
-.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--red);font-size:18px;cursor:pointer}
-.msg{text-align:center;padding:18px 4px}
-.msg p{line-height:1.6;margin:10px 0}
-.err{color:#a00000;font-size:14px;text-align:center;margin-top:12px;min-height:1em}
-.hide{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--red);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.wrap{overflow-x:auto}
-.tot{text-align:center;margin:6px 0 14px;font-size:14px}
-</style>
+<link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
 <div id="stage">
-  <video id="vid" src="video.mp4" muted playsinline autoplay preload="auto"></video>
+  <video id="vid" src="video.mp4#t=0.001" playsinline preload="auto"></video>
   <img id="inv" alt="Invitation: Our Little Sprinkle of Love, baby shower for Baby E, Sunday 13 December 2026 at 12 PM, Lekki, Lagos" src="invitation.jpg">
   <button class="chip" id="skip" type="button">Skip</button>
-  <button class="chip" id="sound" type="button">Sound off</button>
-  <button class="chip" id="play" type="button">▶ Tap to open invitation</button>
+  <div class="tap"><span>Tap to open invitation</span></div>
 </div>
 <div id="rsvpBar"><button class="btn" id="openRsvp" type="button">RSVP</button></div>
 
@@ -68,23 +21,30 @@ th{color:var(--red);font-size:11px;letter-spacing:.12em;text-transform:uppercase
     <div id="formView">
       <h2 id="rt">Our Little Sprinkle of Love</h2>
       <p class="sub">Sunday, 13 December 2026 · 12 PM · Lekki, Lagos</p>
+      <div class="note">
+        <p><strong>No plus ones</strong>, pretty please.</p>
+        <p>Think it’s a boy? <strong>Kindly bring diapers</strong></p>
+        <p>Think it’s a girl? <strong>Kindly bring wipes</strong></p>
+      </div>
       <form id="f" novalidate>
-        <label for="nm">Your full name</label>
-        <input id="nm" name="name" autocomplete="name" maxlength="80" required>
-        <label for="ph">Phone / WhatsApp</label>
-        <input id="ph" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Optional">
+        <div class="row">
+          <div class="field">
+            <label for="nm">Your full name</label>
+            <input id="nm" name="name" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="ph">Phone / WhatsApp</label>
+            <input id="ph" name="phone" type="tel" autocomplete="tel" maxlength="30">
+          </div>
+        </div>
         <label>Will you join us?</label>
         <div class="seg">
-          <label style="margin:0;text-transform:none;letter-spacing:0"><input type="radio" name="attending" value="yes" checked><span>Joyfully accepts</span></label>
-          <label style="margin:0;text-transform:none;letter-spacing:0"><input type="radio" name="attending" value="no"><span>Sadly can’t make it</span></label>
+          <label class="seg-opt"><input type="radio" name="attending" value="yes" checked><span>Joyfully accepts</span></label>
+          <label class="seg-opt"><input type="radio" name="attending" value="no"><span>Sadly can’t make it</span></label>
         </div>
-        <div id="gWrap">
-          <label for="gc">Number of guests (including you)</label>
-          <select id="gc" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-        </div>
-        <label for="ms">Message for Baby E (optional)</label>
-        <textarea id="ms" name="message" rows="3" maxlength="300" placeholder="Love notes, wishes, advice…"></textarea>
-        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+        <label for="ms">Message for Baby E</label>
+        <textarea id="ms" name="message" rows="2" maxlength="300" placeholder="Love notes, wishes, advice…"></textarea>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
         <div class="err" id="err" role="alert"></div>
         <button class="btn submit" id="sb" type="submit">Send RSVP</button>
       </form>
@@ -97,66 +57,6 @@ th{color:var(--red);font-size:11px;letter-spacing:.12em;text-transform:uppercase
   </div>
 </div>
 
-<script>
-(function(){
-  var stage=document.getElementById('stage'),vid=document.getElementById('vid');
-  var skip=document.getElementById('skip'),snd=document.getElementById('sound'),play=document.getElementById('play');
-  var finished=false;
-  function finish(){ if(finished) return; finished=true; stage.classList.add('done'); try{vid.pause();}catch(e){} }
-  vid.addEventListener('ended',finish);
-  vid.addEventListener('error',finish);
-  skip.addEventListener('click',finish);
-  snd.addEventListener('click',function(){ vid.muted=!vid.muted; snd.textContent=vid.muted?'Sound off':'Sound on'; if(vid.paused&&!finished){vid.play().catch(function(){});} });
-  play.addEventListener('click',function(){ play.style.display='none'; vid.muted=false; snd.textContent='Sound on'; vid.play().catch(finish); });
-  var p; try{ p=vid.play(); }catch(e){}
-  if(p&&p.catch){ p.catch(function(){ play.style.display='block'; }); }
-  setTimeout(function(){ if(!finished && vid.paused && play.style.display!=='block'){ play.style.display='block'; } },1500);
-
-  function openS(id){ document.getElementById(id).classList.add('open'); }
-  function closeAll(){ document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('open');}); }
-  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',closeAll); });
-  document.querySelectorAll('.sheet').forEach(function(s){ s.addEventListener('click',function(e){ if(e.target===s) closeAll(); }); });
-  document.getElementById('openRsvp').addEventListener('click',function(){
-    document.getElementById('formView').classList.remove('hide');
-    document.getElementById('thanks').classList.add('hide');
-    openS('rsvpSheet');
-  });
-
-  var f=document.getElementById('f'),err=document.getElementById('err'),sb=document.getElementById('sb');
-  function syncAtt(){ var v=f.attending.value; document.getElementById('gWrap').classList.toggle('hide',v!=='yes'); }
-  f.querySelectorAll('input[name=attending]').forEach(function(r){ r.addEventListener('change',syncAtt); });
-
-  /* >>> PASTE YOUR FORM ENDPOINT HERE <<<
-     Formspree: https://formspree.io/f/xxxxxxxx   (leave ACCESS_KEY empty)
-     Web3Forms: https://api.web3forms.com/submit  (and paste your access key below)
-     Google Apps Script URL also works (see apps-script.gs). */
-  var SCRIPT_URL='';
-  var ACCESS_KEY='';
-
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); err.textContent='';
-    var name=f.name.value.trim();
-    if(!name){ err.textContent='Please enter your name.'; f.name.focus(); return; }
-    if(f.website.value){ return; } /* honeypot: bots fill this hidden field */
-    if(!SCRIPT_URL){ err.textContent='RSVP is not connected yet (form endpoint is empty).'; return; }
-    var att=f.attending.value;
-    var body=new URLSearchParams({name:name,phone:f.phone.value.trim(),attending:att==='yes'?'Yes':'No',guests:att==='yes'?f.guests.value:'0',message:f.message.value.trim()});
-    var isScript=/script\.google\.com/.test(SCRIPT_URL);
-    if(ACCESS_KEY){ body.set('access_key',ACCESS_KEY); body.set('subject','New RSVP: '+name); }
-    if(isScript){ body.set('attending',att); }
-    sb.disabled=true; sb.textContent='Sending…';
-    var req=isScript ? fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}) :
-      fetch(SCRIPT_URL,{method:'POST',headers:{'Accept':'application/json'},body:body}).then(function(r){ if(!r.ok) throw new Error('bad'); });
-    req.then(function(){
-      document.getElementById('thMsg').textContent= att==='yes' ? 'We can’t wait to celebrate with you, '+name+'! See you Sunday, 13 December at 12 PM in Lekki.' : 'We’re sorry you can’t make it, '+name+', but we’re grateful for your love and wishes.';
-      document.getElementById('formView').classList.add('hide');
-      document.getElementById('thanks').classList.remove('hide');
-      f.reset(); syncAtt();
-    }).catch(function(){
-      err.textContent='Sorry, we couldn’t send your RSVP. Please check your connection and try again.';
-    }).then(function(){ sb.disabled=false; sb.textContent='Send RSVP'; });
-  });
-})();
-</script>
+<script src="js/main.js?v=12" defer></script>
 </body>
 </html>
